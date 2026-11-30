@@ -1,0 +1,20 @@
+# Python virtual environment & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Robot Framework & Browser library outputs
+results/
+browser/
+output.xml
+log.html
+report.html
+playwright-log.txt
+
+stuff/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

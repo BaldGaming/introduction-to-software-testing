@@ -72,3 +72,35 @@ Place Order Without Coupon
     Set Seat Quantity    ${quantity}
     Fill Customer Details    ${name}    ${email}
     Submit Order
+
+Apply Discount Coupon And Wait For Resolution
+    [Documentation]    Enters a coupon code, clicks Apply, and waits for asynchronous verification to complete.
+    [Arguments]        ${coupon_code}
+    Fill Text                 ${INPUT_COUPON}        ${coupon_code}
+    Click                     ${BTN_APPLY_COUPON}
+    Wait For Elements State   ${SPINNER_COUPON}      visible    timeout=3s
+    Wait For Elements State   ${SPINNER_COUPON}      hidden     timeout=5s
+    Wait For Elements State   ${BTN_APPLY_COUPON}    enabled    timeout=5s
+
+Verify Coupon Applied Successfully
+    [Documentation]    Verifies the coupon success feedback is displayed and the error message stays hidden.
+    Get Element States    ${MSG_COUPON_SUCCESS}    contains    visible
+    Get Text              ${MSG_COUPON_SUCCESS}    ==          Coupon applied successfully!
+    Get Element States    ${MSG_COUPON_ERROR}      contains    hidden
+
+Verify Coupon Rejection Message
+    [Documentation]    Verifies the coupon rejection feedback is displayed and the success message stays hidden.
+    Get Element States    ${MSG_COUPON_ERROR}      contains    visible
+    Get Text              ${MSG_COUPON_ERROR}      ==          Invalid coupon code
+    Get Element States    ${MSG_COUPON_SUCCESS}    contains    hidden
+
+Verify Form Validation Error Displayed
+    [Documentation]    Verifies that the form validation error appears and the confirmation section stays hidden.
+    Get Element States    ${MSG_FORM_VALIDATION_ERROR}    contains    visible
+    Get Element States    ${SEC_CONFIRMATION}             contains    hidden
+
+Verify Quantity Boundary Error Displayed
+    [Documentation]    Verifies that the upper-boundary seat error appears and order confirmation stays hidden.
+    Get Element States    ${MSG_QUANTITY_BOUNDARY}    contains    visible
+    Get Text              ${MSG_QUANTITY_BOUNDARY}    ==          Maximum 10 seats per booking.
+    Get Element States    ${SEC_CONFIRMATION}         contains    hidden

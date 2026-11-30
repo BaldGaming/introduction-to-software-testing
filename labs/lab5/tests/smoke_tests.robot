@@ -13,7 +13,7 @@ Baseline Smoke Purchase Without Coupon (Passed)
     [Tags]             Smoke    HappyPath
     Select Course By Value                 300
     Set Seat Quantity                      1
-    Verify Order Summary                   expected_subtotal=300 ILS
+    Verify Order Summary Calculation       expected_subtotal=300 ILS
     ...                                    expected_discount=0 ILS
     ...                                    expected_vat=54.00 ILS
     ...                                    expected_total=354.00 ILS
