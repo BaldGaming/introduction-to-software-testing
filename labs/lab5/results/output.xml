@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.13.1 on win32)" generated="2026-11-30T15:09:41.145594" rpa="false" schemaversion="5">
+<suite id="s1" name="My First Test" source="C:\Github\Software Engineering - VSc\Year 3\Semester A\introduction-to-software-testing\labs\lab5\tests\my_first_test.robot">
+<kw name="Open Checkout Application" owner="checkout_keywords" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-30T15:09:41.503696" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Github\\Software Engineering - VSc\\Year 3\\Semester A\\introduction-to-software-testing\\labs\\lab5\\results\\browser\\traces\\temp\\c53da076-006c-4ce4-993b-637d35e8e67f"}</msg>
+<msg time="2026-11-30T15:09:41.539992" level="INFO">Starting Browser process C:\Github\Software Engineering - VSc\Year 3\Semester A\introduction-to-software-testing\labs\lab5\venv\Lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:10592</msg>
+<msg time="2026-11-30T15:09:42.566088" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Github\\Software Engineering - VSc\\Year 3\\Semester A\\introduction-to-software-testing\\labs\\lab5\\results\\browser\\traces\\temp\\c53da076-006c-4ce4-993b-637d35e8e67f"}</msg>
+<arg>browser=chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-30T15:09:41.502531" elapsed="1.063895"/>
+</kw>
+<kw name="New Context" owner="Browser">
+<msg time="2026-11-30T15:09:42.574517" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 850
+  }
+}</msg>
+<msg time="2026-11-30T15:09:42.603867" level="INFO">Successfully created context. </msg>
+<msg time="2026-11-30T15:09:42.603969" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 850}}</msg>
+<arg>viewport={'width': 1280, 'height': 850}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-11-30T15:09:42.566987" elapsed="0.037084"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-30T15:09:42.906714" level="INFO">Successfully initialized new page object and opened url: file://C:\Github\Software Engineering - VSc\Year 3\Semester A\introduction-to-software-testing\labs\lab5\resources/../aut/checkout_portal.html</msg>
+<arg>file://${AUT_PATH}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-30T15:09:42.604347" elapsed="0.302652"/>
+</kw>
+<kw name="Get Title" owner="Browser">
+<msg time="2026-11-30T15:09:42.923774" level="INFO">Title: 'Braude Course Checkout Portal'</msg>
+<arg>==</arg>
+<arg>Braude Course Checkout Portal</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2026-11-30T15:09:42.907280" elapsed="0.016649"/>
+</kw>
+<doc>Launches Chromium browser and navigates to local checkout_portal.html.</doc>
+<status status="PASS" start="2026-11-30T15:09:41.501816" elapsed="1.422271"/>
+</kw>
+<test id="s1-t1" name="Two Seats Without Coupon" line="10">
+<kw name="Reset Portal State" owner="checkout_keywords" type="SETUP">
+<kw name="Reload" owner="Browser">
+<msg time="2026-11-30T15:09:42.980292" level="INFO">Reloaded page with options: {"timeout":10000,"waitUntil":"load"}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Reloads current active page.</doc>
+<status status="PASS" start="2026-11-30T15:09:42.942904" elapsed="0.037558"/>
+</kw>
+<doc>Reloads the page to ensure clean initial state between tests.</doc>
+<status status="PASS" start="2026-11-30T15:09:42.942087" elapsed="0.038507"/>
+</kw>
+<kw name="Select Course By Value" owner="checkout_keywords">
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-30T15:09:42.984069" level="INFO">Selects the option(s) 300 by attribute SelectAttribute.value from element id=courseSelect.</msg>
+<arg>${SELECT_COURSE}</arg>
+<arg>value</arg>
+<arg>${course_price_value}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:42.981956" elapsed="0.064187"/>
+</kw>
+<arg>300</arg>
+<doc>Selects a course from dropdown by its option value (e.g., '300' or '450').</doc>
+<status status="PASS" start="2026-11-30T15:09:42.981121" elapsed="0.065140"/>
+</kw>
+<kw name="Set Seat Quantity" owner="checkout_keywords">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.047801" level="INFO">Fills the text '2' in the given field.</msg>
+<arg>${INPUT_QUANTITY}</arg>
+<arg>${quantity}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.047021" elapsed="0.022498"/>
+</kw>
+<arg>2</arg>
+<doc>Types the desired seat count into the quantity input field.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.046568" elapsed="0.023233"/>
+</kw>
+<kw name="Verify Order Summary Calculation" owner="checkout_keywords">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.099728" level="INFO">Text: ['600 ILS']</msg>
+<arg>${LBL_SUBTOTAL}</arg>
+<arg>==</arg>
+<arg>${expected_subtotal}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.071436" elapsed="0.028440"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.116193" level="INFO">Text: ['0 ILS']</msg>
+<arg>${LBL_DISCOUNT}</arg>
+<arg>==</arg>
+<arg>${expected_discount}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.100243" elapsed="0.016055"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.130358" level="INFO">Text: ['108.00 ILS']</msg>
+<arg>${LBL_VAT}</arg>
+<arg>==</arg>
+<arg>${expected_vat}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.116457" elapsed="0.014008"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.145648" level="INFO">Text: ['708.00 ILS']</msg>
+<arg>${LBL_TOTAL}</arg>
+<arg>==</arg>
+<arg>${expected_total}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.130644" elapsed="0.015112"/>
+</kw>
+<arg>expected_subtotal=600 ILS</arg>
+<arg>expected_discount=0 ILS</arg>
+<arg>expected_vat=108.00 ILS</arg>
+<arg>expected_total=708.00 ILS</arg>
+<doc>Asserts exact values across Subtotal, Discount, VAT, and Final Total.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.070639" elapsed="0.075204"/>
+</kw>
+<doc>2 seats of Software Testing, no coupon.</doc>
+<tag>MyTests</tag>
+<status status="PASS" start="2026-11-30T15:09:42.924214" elapsed="0.221935"/>
+</test>
+<test id="s1-t2" name="Order Confirmation Shows Selected Course" line="21">
+<kw name="Reset Portal State" owner="checkout_keywords" type="SETUP">
+<kw name="Reload" owner="Browser">
+<msg time="2026-11-30T15:09:43.192989" level="INFO">Reloaded page with options: {"timeout":10000,"waitUntil":"load"}</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Reloads current active page.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.165014" elapsed="0.029492"/>
+</kw>
+<doc>Reloads the page to ensure clean initial state between tests.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.164044" elapsed="0.030799"/>
+</kw>
+<kw name="Place Order Without Coupon" owner="checkout_keywords">
+<kw name="Select Course By Value" owner="checkout_keywords">
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-30T15:09:43.201545" level="INFO">Selects the option(s) 450 by attribute SelectAttribute.value from element id=courseSelect.</msg>
+<arg>${SELECT_COURSE}</arg>
+<arg>value</arg>
+<arg>${course_price_value}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.198929" elapsed="0.057790"/>
+</kw>
+<arg>${course_value}</arg>
+<doc>Selects a course from dropdown by its option value (e.g., '300' or '450').</doc>
+<status status="PASS" start="2026-11-30T15:09:43.197577" elapsed="0.059293"/>
+</kw>
+<kw name="Set Seat Quantity" owner="checkout_keywords">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.258550" level="INFO">Fills the text '1' in the given field.</msg>
+<arg>${INPUT_QUANTITY}</arg>
+<arg>${quantity}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.257599" elapsed="0.012100"/>
+</kw>
+<arg>${quantity}</arg>
+<doc>Types the desired seat count into the quantity input field.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.257082" elapsed="0.012794"/>
+</kw>
+<kw name="Fill Customer Details" owner="checkout_keywords">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.271973" level="INFO">Fills the text 'Dana Cohen' in the given field.</msg>
+<arg>${INPUT_CUSTOMER_NAME}</arg>
+<arg>${name}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.270754" elapsed="0.012519"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.285945" level="INFO">Fills the text 'student@e.braude.ac.il' in the given field.</msg>
+<arg>${INPUT_CUSTOMER_EMAIL}</arg>
+<arg>${email}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.283710" elapsed="0.013698"/>
+</kw>
+<arg>${name}</arg>
+<arg>${email}</arg>
+<doc>Fills full student name and email address into the checkout form.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.270109" elapsed="0.027507"/>
+</kw>
+<kw name="Submit Order" owner="checkout_keywords">
+<kw name="Click" owner="Browser">
+<msg time="2026-11-30T15:09:43.299634" level="INFO">Clicks the element 'id=btnSubmitOrder'.</msg>
+<arg>${BTN_SUBMIT_ORDER}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.298491" elapsed="0.033722"/>
+</kw>
+<doc>Clicks the primary submission button.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.297866" elapsed="0.034454"/>
+</kw>
+<arg>450</arg>
+<arg>1</arg>
+<arg>Dana Cohen</arg>
+<doc>Full purchase flow: course, seats, customer, submit.
+The email is optional and has a default value.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.195883" elapsed="0.136473"/>
+</kw>
+<kw name="Verify Order Confirmation Displayed" owner="checkout_keywords">
+<kw name="Get Element States" owner="Browser">
+<msg time="2026-11-30T15:09:43.357718" level="INFO">States are: ['attached', 'visible', 'enabled', 'defocused']</msg>
+<arg>${SEC_CONFIRMATION}</arg>
+<arg>contains</arg>
+<arg>visible</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Get the active states from the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.333114" elapsed="0.024722"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.366555" level="INFO">Text: ['CONFIRMED']</msg>
+<arg>${LBL_ORDER_STATUS}</arg>
+<arg>==</arg>
+<arg>CONFIRMED</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.358030" elapsed="0.008627"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.374115" level="INFO">Text: ['Dana Cohen']</msg>
+<arg>${LBL_CONFIRMED_CUSTOMER}</arg>
+<arg>==</arg>
+<arg>${expected_customer_name}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.366843" elapsed="0.007360"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.381556" level="INFO">Text: ['ORD-34510']</msg>
+<arg>${LBL_ORDER_ID}</arg>
+<arg>*=</arg>
+<arg>ORD-</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.374357" elapsed="0.007290"/>
+</kw>
+<arg>expected_customer_name=Dana Cohen</arg>
+<doc>Verifies that the order confirmation card is visible with CONFIRMED badge.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.332650" elapsed="0.049081"/>
+</kw>
+<kw name="Verify Confirmed Course" owner="checkout_keywords">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-30T15:09:43.389521" level="INFO">Text: ['Advanced Automation (450 ILS)']</msg>
+<arg>${LBL_CONFIRMED_COURSE}</arg>
+<arg>==</arg>
+<arg>${expected_course}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.382461" elapsed="0.007158"/>
+</kw>
+<arg>Advanced Automation (450 ILS)</arg>
+<doc>Verifies the course name shown on the confirmation card.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.382010" elapsed="0.007726"/>
+</kw>
+<doc>Ordering Advanced Automation shows that course on the confirmation card.</doc>
+<tag>Confirmation</tag>
+<tag>MyTests</tag>
+<status status="PASS" start="2026-11-30T15:09:43.154792" elapsed="0.235216"/>
+</test>
+<kw name="Close Checkout Application" owner="checkout_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-11-30T15:09:43.714873" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.397325" elapsed="0.317697"/>
+</kw>
+<doc>Tears down the active browser session.</doc>
+<status status="PASS" start="2026-11-30T15:09:43.396815" elapsed="0.318304"/>
+</kw>
+<doc>My first own tests for the Checkout Portal.</doc>
+<status status="PASS" start="2026-11-30T15:09:41.146657" elapsed="2.568502"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Confirmation</stat>
+<stat pass="2" fail="0" skip="0">MyTests</stat>
+</tag>
+<suite>
+<stat name="My First Test" id="s1" pass="2" fail="0" skip="0">My First Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

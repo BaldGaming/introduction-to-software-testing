@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Braude Course Checkout Portal</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --secondary: #0d9488;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --error: #ef4444;
+      --success: #10b981;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      padding: 32px;
+      box-sizing: border-box;
+    }
+
+    .header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .header p {
+      margin: 6px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background-color: #fff;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      width: 100%;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: #0f766e;
+    }
+
+    .btn-inline {
+      width: 32%;
+      margin-top: 0;
+      padding: 10px;
+    }
+
+    .summary-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    .summary-line span:last-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .total-line {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .total-line span:last-child {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .msg-feedback {
+      font-size: 0.825rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-weight: 500;
+    }
+
+    .success-msg {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .spinner-container {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #cbd5e1;
+      border-top: 2px solid var(--secondary);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #confirmationSection {
+      display: none;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="orderFormSection">
+    <div class="header">
+      <h2>Course Checkout Portal</h2>
+      <p>Department of Software Engineering — Braude</p>
+    </div>
+    
+    <div class="field">
+      <label for="courseSelect">Select Course</label>
+      <select id="courseSelect">
+        <option value="300">Software Testing (300 ILS)</option>
+        <option value="450">Advanced Automation (450 ILS)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="quantityInput">Seats / Quantity</label>
+      <input type="number" id="quantityInput" value="1" min="1">
+      <div id="quantityBoundaryError" class="msg-feedback error-msg">Maximum 10 seats per booking.</div>
+    </div>
+
+    <div class="field">
+      <label for="couponInput">Coupon Code</label>
+      <div class="row">
+        <input type="text" id="couponInput" placeholder="e.g. BRAUDE10">
+        <button type="button" id="btnApplyCoupon" class="btn-secondary btn-inline">Apply</button>
+      </div>
+      <div id="couponSpinner" class="spinner-container">
+        <div class="spinner"></div>
+        <span>Verifying coupon code...</span>
+      </div>
+      <div id="couponStatusSuccess" class="msg-feedback success-msg">Coupon applied successfully!</div>
+      <div id="couponStatusError" class="msg-feedback error-msg">Invalid coupon code</div>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-line"><span>Subtotal:</span><span id="lblSubtotal">300 ILS</span></div>
+      <div class="summary-line"><span>Discount:</span><span id="lblDiscount">0 ILS</span></div>
+      <div class="summary-line"><span>VAT (18%):</span><span id="lblVat">54.00 ILS</span></div>
+      <div class="summary-line total-line"><span>Final Total:</span><span id="lblTotal">354.00 ILS</span></div>
+    </div>
+
+    <div class="field">
+      <label for="customerName">Full Name</label>
+      <input type="text" id="customerName" placeholder="Enter student name">
+    </div>
+
+    <div class="field">
+      <label for="customerEmail">Email Address</label>
+      <input type="email" id="customerEmail" placeholder="student@e.braude.ac.il">
+    </div>
+
+    <div id="formValidationError" class="msg-feedback error-msg" style="margin-bottom: 12px;">
+      Please fill all fields with valid information.
+    </div>
+
+    <button type="button" id="btnSubmitOrder">Confirm and Pay</button>
+  </div>
+
+  <div class="card" id="confirmationSection">
+    <div class="header">
+      <span class="status-badge" id="lblOrderStatus">CONFIRMED</span>
+      <h2 style="margin-top: 12px; color: var(--success);">Enrollment Complete!</h2>
+      <p>Your course registration has been processed successfully.</p>
+    </div>
+    
+    <div class="summary-box" style="text-align: left;">
+      <div class="summary-line"><span>Order Reference:</span><span id="lblOrderId">ORD-88219</span></div>
+      <div class="summary-line"><span>Student Name:</span><span id="lblConfirmedCustomer"></span></div>
+      <div class="summary-line"><span>Course:</span><span id="lblConfirmedCourse"></span></div>
+    </div>
+
+    <button type="button" id="btnResetOrder" style="background: #64748b;">New Order</button>
+  </div>
+
+  <script>
+    let discountPercent = 0;
+
+    function recalculate() {
+      const price = parseFloat(document.getElementById('courseSelect').value);
+      const qty = parseInt(document.getElementById('quantityInput').value);
+
+      if (isNaN(qty) || qty <= 0) {
+        document.getElementById('lblSubtotal').innerText = '0 ILS';
+        document.getElementById('lblDiscount').innerText = '0 ILS';
+        document.getElementById('lblVat').innerText = '0.00 ILS';
+        document.getElementById('lblTotal').innerText = '0.00 ILS';
+        return;
+      }
+
+      const subtotal = price * qty;
+      const discountAmount = subtotal * (discountPercent / 100);
+      const discountedSubtotal = subtotal - discountAmount;
+
+      /* Intentional Bug #1: VAT is computed from subtotal rather than discountedSubtotal */
+      const vat = subtotal * 0.18;
+      const total = discountedSubtotal + vat;
+
+      document.getElementById('lblSubtotal').innerText = subtotal.toFixed(0) + ' ILS';
+      document.getElementById('lblDiscount').innerText = discountAmount.toFixed(0) + ' ILS';
+      document.getElementById('lblVat').innerText = vat.toFixed(2) + ' ILS';
+      document.getElementById('lblTotal').innerText = total.toFixed(2) + ' ILS';
+    }
+
+    document.getElementById('courseSelect').addEventListener('change', recalculate);
+    document.getElementById('quantityInput').addEventListener('input', recalculate);
+
+    document.getElementById('btnApplyCoupon').addEventListener('click', function() {
+      const couponField = document.getElementById('couponInput');
+      const code = couponField.value.trim();
+      const err = document.getElementById('couponStatusError');
+      const succ = document.getElementById('couponStatusSuccess');
+      const spinner = document.getElementById('couponSpinner');
+      const btn = document.getElementById('btnApplyCoupon');
+
+      err.style.display = 'none';
+      succ.style.display = 'none';
+      spinner.style.display = 'flex';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        btn.disabled = false;
+
+        if (code === 'BRAUDE10') {
+          discountPercent = 10;
+          err.style.display = 'none';
+          succ.style.display = 'block';
+        } else if (code === 'BRAUDE20') {
+          discountPercent = 20;
+          err.style.display = 'none';
+          succ.style.display = 'block';
+        } else {
+          discountPercent = 0;
+          succ.style.display = 'none';
+          err.style.display = 'block';
+        }
+        recalculate();
+      }, 400);
+    });
+
+    document.getElementById('btnSubmitOrder').addEventListener('click', function() {
+      const name = document.getElementById('customerName').value.trim();
+      const email = document.getElementById('customerEmail').value.trim();
+      const qty = parseInt(document.getElementById('quantityInput').value);
+      const valError = document.getElementById('formValidationError');
+      const courseSelect = document.getElementById('courseSelect');
+
+      const isEmailValid = email.includes('@') && email.includes('.');
+
+      /* Intentional Bug #2: Upper boundary limit (>10) is not guarded */
+      if (!name || isNaN(qty) || qty <= 0 || !isEmailValid) {
+        valError.style.display = 'block';
+        return;
+      }
+
+      valError.style.display = 'none';
+      document.getElementById('orderFormSection').style.display = 'none';
+      document.getElementById('confirmationSection').style.display = 'block';
+
+      document.getElementById('lblConfirmedCustomer').innerText = name;
+      document.getElementById('lblConfirmedCourse').innerText = courseSelect.options[courseSelect.selectedIndex].text;
+      document.getElementById('lblOrderId').innerText = 'ORD-' + Math.floor(10000 + Math.random() * 90000);
+    });
+
+    document.getElementById('btnResetOrder').addEventListener('click', function() {
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerEmail').value = '';
+      document.getElementById('couponInput').value = '';
+      document.getElementById('quantityInput').value = '1';
+      discountPercent = 0;
+      document.getElementById('couponStatusSuccess').style.display = 'none';
+      document.getElementById('couponStatusError').style.display = 'none';
+      document.getElementById('formValidationError').style.display = 'none';
+      document.getElementById('quantityBoundaryError').style.display = 'none';
+      recalculate();
+      document.getElementById('confirmationSection').style.display = 'none';
+      document.getElementById('orderFormSection').style.display = 'block';
+    });
+
+    recalculate();
+  </script>
+</body>
+</html>
