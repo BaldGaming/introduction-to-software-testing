@@ -370,7 +370,7 @@
       const valError = document.getElementById('formValidationError');
       const courseSelect = document.getElementById('courseSelect');
 
-      const isEmailValid = email.includes('@') && email.includes('.');
+      const isEmailValid = email.includes('@') && email.includes('.'); // example for 
 
       /* Intentional Bug #2: Upper boundary limit (>10) is not guarded */
       if (!name || isNaN(qty) || qty <= 0 || !isEmailValid) {

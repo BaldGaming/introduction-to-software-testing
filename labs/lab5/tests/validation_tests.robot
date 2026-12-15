@@ -56,3 +56,9 @@ Seat Quantity Exceeding Upper Boundary Is Blocked
     Fill Customer Details     Dana Cohen    ${VALID_EMAIL}
     Submit Order
     Verify Quantity Boundary Error Displayed
+
+Empty Form Submission Is Blocked
+    [Documentation]    Clicking Confirm and Pay without entering any details must show the form error and block checkout.
+    [Tags]             Validation    EmptyForm
+    Submit Order
+    Verify Form Validation Error Displayed
